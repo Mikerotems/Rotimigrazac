@@ -1,11 +1,11 @@
 const UserModel = require("../models/model")
-const id = req.params.id;
 
 const getAllUsers = async (req, res) =>{
     const users = await UserModel.find();
     return res.status(200).json(users);
 }
 const getOneUser = async (req, res) =>{
+    const id = req.params.id;
     const user = await UserModel.findById(id);
 
     if (!user){
@@ -15,7 +15,7 @@ const getOneUser = async (req, res) =>{
 }
 const deleteUser = async (req, res) =>{
     const user = await UserModel.findById(id);
-
+    const id = req.params.id;
     if (!user){
         return res.status(400).json({error: "user not found"})
     }
@@ -30,6 +30,6 @@ const createUser = async (req, res) =>{
     if (!userName || !pin || !email) {
         return res.status(400).json({ error: "please fill all fields" });
     }
+}
 
-
-module.exports = {getAllUsers, getOneUser, deleteUser, createUser}
+module.exports = { getAllUsers, getOneUser, deleteUser, createUser}

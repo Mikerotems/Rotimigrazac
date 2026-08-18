@@ -24,10 +24,10 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.9.3",
     "node-gyp-build": "^4.8.4",
-    "nodemailer": "^9.0.5",
-    "nodemon": "^3.1.14"
+    "nodemailer": "^9.0.5"
   },
   "devDependencies": {
-    "dotenv": "^17.4.2"
+    "dotenv": "^17.4.2",
+    "nodemon": "^3.1.14"
   }
 }

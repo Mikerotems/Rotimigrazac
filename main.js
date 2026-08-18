@@ -1,5 +1,4 @@
 const express = require("express");
-// const Math = express.Math();
 const dotenv = require("dotenv");
 const bcrypt = require("bcrypt");
 const nodemailer = require("nodemailer");
@@ -18,44 +17,14 @@ const connectDb = async () =>{
     await mongoose.connect(connectUrl);
     console.log("db connected");
 }
+
 connectDb();
+
+app.listen(port, () => console.log("app is running on port" + " " + (port)))
 
 app.use(userRouter);
 
-//  const otp = ${Math.floor (Math.random() * 10000)}.padStart(4, 0);
-
-    // hash otp
-    const hashedOtp = await bcrypt.hash(otp, 10);
-    console.log({ otp })
-
-    // TODO: send the plain text otp to user email
-    try {
-        const info = await transporter.sendMail({
-            from: '"Grazac Team" <mikerotems@gmail.com>', // sender address
-            to: email, // list of recipients
-            subject: "Hello New User", // subject line
-            html: <b>This is your OTP ${otp}</b>, // HTML body
-        });
-
-        console.log("Message sent: %s", info.messageId);
-    } catch (err) {
-        console.error("Error while sending mail:", err);
-    }
-
-const hashedPin = await bcrypt.hash(pin, 10);
-    console.log({ hashedPin });
-
-const newUser = UserModel.create({
-    userName,
-    pin:hashedPin,
-    email
-});
-const dataInfo = {
-    userName = newUser.userName,
-    email = newUser.email
-}
-return res(200).json(newUser);
-
+ const otp = `${Math.floor (Math.random() * 10000)}.padStart(4, 0)`;
 
 app.post("/signUp", async(req, res) =>{
 const{userName, pin, email} = req.body;
@@ -74,7 +43,11 @@ const user = await UserModel.create({
 })
 return res.status(201).json({message:"user created successfully", data: null});
 })
-
+// const dataInfo = {
+//     userName = newUser.userName,
+//     email = newUser.email
+// }
+// return res(200).json(newUser);
 app.post("/verify", async (req, res) =>{
     const {otp, email} = req.body;
     if (!email){
@@ -87,6 +60,26 @@ app.post("/verify", async (req, res) =>{
     if (user.isVerified){
         return res.status(400).json({message: "account is verified, proceed to login", data: null});
     }
+ // hash otp
+    const hashedOtp = await bcrypt.hash(otp, 10);
+    console.log({ otp })
+
+const hashedPin = await bcrypt.hash(pin, 10);
+    console.log({ hashedPin });
+ // TODO: send the plain text otp to user email
+    try {
+        const info = await transporter.sendMail({
+            from: '"Grazac Team" <mikerotems@gmail.com>', // sender address
+            to: email, // list of recipients
+            subject: "Hello New User", // subject line
+            html: `<b>This is your OTP ${otp}</b>`, // HTML body
+        });
+
+        console.log("Message sent: %s", info.messageId);
+    } catch (err) {
+        console.error("Error while sending mail:", err);
+    }
+
      const validateOtp = await bcrypt.compare(otp, user.verificationOtp);
     console.log({ validateOtp })
     if (!validateOtp) {
@@ -129,6 +122,5 @@ app.post("/login", async (req, res) => {
             message: "invalid credential",
             data: null
         })
-    }
-
-app.listen(port, () => console.log("app is running on port" + (port)));
+    };
+})
